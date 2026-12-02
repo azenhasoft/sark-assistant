@@ -1,5 +1,6 @@
 """Aqui mantenho a interface de terminal do SARK."""
 
+from sark.study import HELP, Study
 from sark import __version__
 from sark.assistant import Assistant
 from sark.config import Settings
@@ -27,6 +28,7 @@ def _build_assistant(settings: Settings) -> Assistant:
 
 def _show_help() -> None:
     print("Comandos: /help, /about, /quit")
+    print(HELP)
     print("Converse normalmente; o SARK adapta a ajuda ao assunto.")
 
 
@@ -38,6 +40,7 @@ def main() -> None:
         print(f"SARK: {error}")
         return
 
+    study = Study(settings.database_path, settings.study_folder)
     model_label = settings.model if settings.provider == "ollama" else "sem modelo"
     print(f"SARK {__version__} | provedor: {settings.provider} | modelo: {model_label}")
     print("Digite /help para ver os comandos ou /quit para sair.")
@@ -62,6 +65,12 @@ def main() -> None:
                 "SARK significa Sistema de Assistência e Raciocínio com Kernel. "
                 "Criado por Lucas Azenha e ainda em desenvolvimento."
             )
+            continue
+
+        # Primeiro resolvo os pedidos locais. Uma anotação fica no computador.
+        local_reply = study.handle(user_input)
+        if local_reply is not None:
+            print(f"\nSARK: {local_reply}")
             continue
 
         try:

@@ -13,6 +13,8 @@ class Settings:
     ollama_timeout_seconds: int = 300
     database_path: Path = Path.home() / ".sark" / "memory.sqlite3"
 
+    study_folder: Path = Path.home() / "Sark" / "Estudos"
+
     @classmethod
     def from_environment(cls) -> "Settings":
         raw_path = os.getenv("SARK_DATABASE_PATH", "~/.sark/memory.sqlite3")
@@ -29,5 +31,6 @@ class Settings:
                 "SARK_OLLAMA_BASE_URL", "http://localhost:11434"
             ).rstrip("/"),
             ollama_timeout_seconds=timeout,
+            study_folder=Path(os.getenv("SARK_STUDY_FOLDER", "~/Sark/Estudos")).expanduser(),
             database_path=Path(raw_path).expanduser(),
         )

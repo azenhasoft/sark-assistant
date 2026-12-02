@@ -4,6 +4,7 @@
 
 - **CLI** recebe mensagens e comandos do usuário.
 - **Assistant** mantém o histórico da sessão e encaminha mensagens com a identidade única do SARK.
+- **Study** recebe os comandos de estudo do terminal e da janela Tkinter. Guarda as notas por pasta no SQLite.
 - **Persona** reúne as instruções de comportamento.
 - **OllamaProvider** envia o histórico e as instruções ao endpoint local de chat do Ollama.
 - **DemoProvider** permite experimentar a interface sem conectar um modelo.
@@ -30,7 +31,7 @@ O SARK usa uma personalidade única para programação, organização da agenda 
 ## Decisões atuais
 
 - Python 3.11+ e biblioteca padrão, para evitar dependências obrigatórias.
-- Terminal como primeira interface; voz e interface gráfica ficam para etapas posteriores.
+- Terminal para conversa e comandos locais. A janela gráfica usa os mesmos comandos de estudo. Voz fica para uma etapa posterior.
 - Ollama local como primeiro provedor, sem cobrança por chamada de API.
 - Qwen3 4B como modelo inicial configurável; a variante final depende dos recursos do computador.
 - O endereço padrão é localhost; o SARK não precisa de chave de API para inferência local.

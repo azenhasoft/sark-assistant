@@ -25,6 +25,8 @@ O SARK é um projeto em andamento. As caixas marcadas indicam o que já existe n
 
 ## Etapa 3 — Memória útil
 
+- [x] Anotações de estudo por pasta e retomada após reiniciar
+
 - [ ] Comandos para adicionar, listar e apagar memórias
 - [ ] Pedir autorização antes de salvar informação
 - [ ] Recuperar apenas memórias pertinentes
@@ -48,7 +50,7 @@ O SARK é um projeto em andamento. As caixas marcadas indicam o que já existe n
 
 - [ ] Configuração inicial guiada
 - [ ] Interface de voz
-- [ ] Interface gráfica opcional
+- [x] Janela de estudos em Tkinter
 - [ ] Definir licença e versão inicial
 - [ ] Revisar segredos, dados locais e permissões
 - [ ] Publicar repositório GitHub como projeto em desenvolvimento
